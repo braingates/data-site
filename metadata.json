@@ -1,0 +1,6 @@
+{
+  "name": "Megabyte Station",
+  "description": "An automated data bundle selling platform supporting MTN, Telecel, and AirtelTigo with Paystack integration and admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["auth", "database"]
+}

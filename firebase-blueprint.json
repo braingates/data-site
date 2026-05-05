@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "Bundle": {
+      "title": "Data Bundle",
+      "description": "A data bundle package offered by a network provider",
+      "type": "object",
+      "properties": {
+        "network": { "type": "string", "enum": ["MTN", "Telecel", "AirtelTigo"] },
+        "package": { "type": "string", "description": "e.g. 1GB, 10GB" },
+        "price": { "type": "number" },
+        "validity": { "type": "string" },
+        "description": { "type": "string" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["network", "package", "price"]
+    },
+    "Order": {
+      "title": "Purchase Order",
+      "description": "A customer's order for a data bundle",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "bundleId": { "type": "string" },
+        "network": { "type": "string" },
+        "package": { "type": "string" },
+        "price": { "type": "number" },
+        "fee": { "type": "number" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending_payment", "payment_completed", "processing", "completed", "failed", "cancelled"] },
+        "paymentReference": { "type": "string" },
+        "vendorOrderId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "trackingInfo": { "type": "string" }
+      },
+      "required": ["phoneNumber", "bundleId", "network", "price", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "bundles": {
+      "schema": "#/entities/Bundle",
+      "description": "Available data bundles"
+    },
+    "orders": {
+      "schema": "#/entities/Order",
+      "description": "Customer orders"
+    }
+  }
+}

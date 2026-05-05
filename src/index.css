@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mtn-yellow: #FFCB05;
+  --color-telecel-red: #E60000;
+  --color-airteltigo-blue: #004F9F;
+}
+
+:root {
+  --mtn-yellow: #FFCB05;
+  --telecel-red: #E60000;
+  --airteltigo-blue: #004F9F;
+}
+
+@layer base {
+  body {
+    @apply font-sans transition-colors duration-300;
+  }
+}
+
+.mtn-theme {
+  --network-color: var(--mtn-yellow);
+}
+
+.telecel-theme {
+  --network-color: var(--telecel-red);
+}
+
+.airteltigo-theme {
+  --network-color: var(--airteltigo-blue);
+}
